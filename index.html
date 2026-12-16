@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2a0a17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Symbol Lock">
+<link rel="apple-touch-icon" href="icons/app-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Symbol Lock</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <h1><span class="rule"></span>Symbol Lock<span class="rule"></span></h1>
+    <div class="bar">
+      <span class="pill" id="size-pill">5 symbols · 5 dials</span>
+      <span class="pill" id="guess-counter">Guess 1</span>
+      <button type="button" class="round" id="btn-help" aria-label="How to play">?</button>
+      <button type="button" class="round" id="btn-menu" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section id="history-panel">
+    <div id="history-wrap">
+      <div id="history"></div>
+      <p id="empty-hint">Set the dials and press <b>Check</b>.<br>Your guesses appear here.</p>
+    </div>
+  </section>
+
+  <section id="lock">
+    <img id="crest" src="art/crest.webp" alt="">
+    <div id="frame"><div id="dials"></div></div>
+  </section>
+
+  <div id="palette"></div>
+  <button type="button" id="btn-check">Check</button>
+</div>
+
+<div id="toast" role="status"></div>
+<div id="scrim"></div>
+
+<section id="sheet" aria-modal="true" role="dialog">
+  <div class="grip"></div>
+  <img id="sheet-emblem" src="art/padlock.webp" alt="">
+  <h2 id="sheet-title">Unlocked!</h2>
+  <div id="sheet-combo"></div>
+  <p id="sheet-line"></p>
+  <h3>Next puzzle</h3>
+  <div class="opt"><span>Symbols</span><div class="segs" id="opt-k"></div></div>
+  <div class="opt"><span>Dials</span><div class="segs" id="opt-n"></div></div>
+  <p id="opt-stats"></p>
+  <button type="button" class="gold-btn" id="btn-play">Play</button>
+  <div class="sheet-links">
+    <button type="button" class="link" id="btn-giveup">Give up &amp; reveal</button>
+    <button type="button" class="link" id="btn-close">Back to the puzzle</button>
+  </div>
+</section>
+
+<section id="help" role="dialog" aria-modal="true">
+  <h2>How to play</h2>
+  <p>A secret combination is hidden in the lock. Symbols can repeat.</p>
+  <p><b>Tap a dial</b> to select it, then <b>tap a symbol</b> below to set it (the next dial is selected for you). You can also <b>swipe a dial</b> up or down to spin it.</p>
+  <p>Press <b>Check</b>. Each guess gets pegs:</p>
+  <p class="legend"><span class="peg exact"></span> right symbol on the right dial</p>
+  <p class="legend"><span class="peg misplaced"></span> right symbol on the wrong dial</p>
+  <p>The pegs don't say which dials they mean. Tap an old guess to put it back on the dials.</p>
+  <button type="button" class="gold-btn" id="btn-help-close">Got it</button>
+</section>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
