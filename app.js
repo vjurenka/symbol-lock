@@ -1,4 +1,5 @@
-import { SYMBOLS, K_OPTIONS, N_OPTIONS, makeSecret, score } from './logic.js';
+import { K_OPTIONS, N_OPTIONS, makeSecret, score } from './logic.js';
+import { SETS } from './sets.js';
 
 // ------------------------------------------------------------------ storage
 const LS = 'symbolLock.v1.';
@@ -22,11 +23,16 @@ const el = (tag, cls, parent) => {
   if (parent) parent.appendChild(e);
   return e;
 };
-const iconUrl = s => `icons/${SYMBOLS[s].id}.webp`;
-const icon = (s, cls, parent) => {
+// Symbol set: purely visual. Puzzles store symbol positions (0..5), so a set can change mid-game.
+let setId = load('set', 'boudoir');
+if (!SETS.some(x => x.id === setId)) setId = 'boudoir';
+const curSet = () => SETS.find(x => x.id === setId);
+const symName = (s, set = curSet()) => set.symbols[s].name;
+const iconUrl = (s, set = curSet()) => `icons/${set.id}/${set.symbols[s].id}.webp`;
+const icon = (s, cls, parent, set = curSet()) => {
   const img = el('img', cls, parent);
-  img.src = iconUrl(s);
-  img.alt = SYMBOLS[s].name;
+  img.src = iconUrl(s, set);
+  img.alt = symName(s, set);
   img.draggable = false;
   return img;
 };
@@ -98,7 +104,7 @@ function refreshDial(i, dir = 0) {
   if (!d) return;
   const k = state.k, v = state.dials[i];
   const imgs = d.querySelectorAll('img');
-  [(v - 1 + k) % k, v, (v + 1) % k].forEach((s, j) => { imgs[j].src = iconUrl(s); imgs[j].alt = SYMBOLS[s].name; });
+  [(v - 1 + k) % k, v, (v + 1) % k].forEach((s, j) => { imgs[j].src = iconUrl(s); imgs[j].alt = symName(s); });
   if (dir) {
     const drum = d.querySelector('.drum');
     drum.classList.remove('spin-up', 'spin-down');
@@ -116,7 +122,7 @@ function renderPalette() {
   for (let s = 0; s < state.k; s++) {
     const b = el('button', 'pal', paletteBox);
     b.type = 'button';
-    b.setAttribute('aria-label', SYMBOLS[s].name);
+    b.setAttribute('aria-label', symName(s));
     icon(s, '', b);
     b.addEventListener('click', () => setSelected(s));
   }
@@ -282,15 +288,46 @@ function openSheet(mode, title, line) {
   sheet.dataset.mode = mode;
   $('#sheet-title').textContent = title;
   $('#sheet-line').textContent = line ?? '';
-  const combo = $('#sheet-combo');
-  combo.replaceChildren();
-  if (mode !== 'menu') state.secret.forEach(s => { const f = el('span', 'combo-frame', combo); icon(s, '', f); });
+  renderCombo();
+  renderSetPicker();
   $('#btn-giveup').hidden = mode !== 'menu' || state.done;
   $('#btn-close').hidden = mode !== 'menu';
   $('#btn-play').textContent = mode === 'menu' ? 'New puzzle' : 'Play';
   renderOptions();
   $('#scrim').classList.add('open');
   sheet.classList.add('open');
+}
+
+function renderCombo() {
+  const combo = $('#sheet-combo');
+  combo.replaceChildren();
+  if ($('#sheet').dataset.mode !== 'menu') state.secret.forEach(s => { const f = el('span', 'combo-frame', combo); icon(s, '', f); });
+}
+
+function renderSetPicker() {
+  const box = $('#sets');
+  box.replaceChildren();
+  for (const set of SETS) {
+    const b = el('button', 'set-card' + (set.id === setId ? ' on' : ''), box);
+    b.type = 'button';
+    const pics = el('span', 'set-pics', b);
+    [0, 1, 2].forEach(s => icon(s, '', pics, set));
+    el('span', 'set-name', b).textContent = set.title;
+    b.addEventListener('click', () => chooseSet(set.id));
+  }
+  const on = box.querySelector('.on');
+  if (on) box.scrollLeft = on.offsetLeft - (box.clientWidth - on.offsetWidth) / 2;
+}
+
+function chooseSet(id) {
+  if (id === setId) return;
+  setId = id;
+  save('set', id);
+  const scroll = $('#sets').scrollLeft;
+  renderAll();          // dials, palette and history switch to the new pictures
+  renderCombo();
+  renderSetPicker();
+  $('#sets').scrollLeft = scroll;
 }
 
 function closeSheet() {
@@ -351,7 +388,7 @@ if (state) {
 if (!load('seenHelp', false)) { save('seenHelp', true); openHelp(); }
 
 // Test hook for the automated check (harmless in normal play).
-window.__symbolLock = { get state() { return state; }, check, newGame, setDials(v) { state.dials = v.slice(); for (let i = 0; i < state.n; i++) refreshDial(i); persist(); } };
+window.__symbolLock = { get state() { return state; }, get set() { return setId; }, chooseSet, check, newGame, setDials(v) { state.dials = v.slice(); for (let i = 0; i < state.n; i++) refreshDial(i); persist(); } };
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});

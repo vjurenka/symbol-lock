@@ -1,12 +1,4 @@
 // Pure puzzle logic (no DOM). Same rules as the Unity version's Puzzle.cs.
-export const SYMBOLS = [
-  { id: 'armchair', name: 'Armchair' },
-  { id: 'bed', name: 'Bed' },
-  { id: 'whip', name: 'Whip' },
-  { id: 'handcuffs', name: 'Handcuffs' },
-  { id: 'heel', name: 'High heel' },
-  { id: 'mouth', name: 'Mouth' }, // only at K = 6
-];
 export const K_OPTIONS = [5, 6];
 export const N_OPTIONS = [4, 5, 6, 7];
 
