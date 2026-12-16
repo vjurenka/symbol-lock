@@ -32,6 +32,36 @@ export const SETS = [
   ]
  },
  {
+  "id": "christmas",
+  "title": "Christmas",
+  "symbols": [
+   {
+    "id": "tree",
+    "name": "Christmas tree"
+   },
+   {
+    "id": "santahat",
+    "name": "Santa hat"
+   },
+   {
+    "id": "gingerbread",
+    "name": "Gingerbread man"
+   },
+   {
+    "id": "snowman",
+    "name": "Snowman"
+   },
+   {
+    "id": "gift",
+    "name": "Gift"
+   },
+   {
+    "id": "bell",
+    "name": "Bell"
+   }
+  ]
+ },
+ {
   "id": "fruits",
   "title": "Fruits",
   "symbols": [
@@ -268,6 +298,36 @@ export const SETS = [
    {
     "id": "ufo",
     "name": "UFO"
+   }
+  ]
+ },
+ {
+  "id": "music",
+  "title": "Music",
+  "symbols": [
+   {
+    "id": "violin",
+    "name": "Violin"
+   },
+   {
+    "id": "trumpet",
+    "name": "Trumpet"
+   },
+   {
+    "id": "guitar",
+    "name": "Electric guitar"
+   },
+   {
+    "id": "piano",
+    "name": "Piano"
+   },
+   {
+    "id": "drum",
+    "name": "Drum"
+   },
+   {
+    "id": "maracas",
+    "name": "Maracas"
    }
   ]
  }
